@@ -1,0 +1,48 @@
+<template>
+  <!-- Enlace externo -->
+  <q-item
+    v-if="props.link"
+    clickable
+    tag="a"
+    :href="props.link"
+    target="_blank"
+    rel="noopener"
+  >
+    <q-item-section v-if="props.icon" avatar>
+      <q-icon :name="props.icon" />
+    </q-item-section>
+
+    <q-item-section>
+      <q-item-label>{{ props.title }}</q-item-label>
+      <q-item-label caption>{{ props.caption }}</q-item-label>
+    </q-item-section>
+  </q-item>
+
+  <!-- Enlace interno -->
+  <q-item
+    v-else
+    clickable
+    tag="router-link"
+    :to="props.to"
+    exact
+  >
+    <q-item-section v-if="props.icon" avatar>
+      <q-icon :name="props.icon" />
+    </q-item-section>
+
+    <q-item-section>
+      <q-item-label>{{ props.title }}</q-item-label>
+      <q-item-label caption>{{ props.caption }}</q-item-label>
+    </q-item-section>
+  </q-item>
+</template>
+
+<script setup>
+const props = defineProps({
+  title: String,
+  caption: { type: String, default: '' },
+  icon: { type: String, default: '' },
+  to: { type: String, default: null },   // rutas internas
+  link: { type: String, default: null }, // URLs externas
+})
+</script>
